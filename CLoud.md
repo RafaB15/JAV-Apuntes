@@ -1,0 +1,76 @@
+- 3 equipos
+	- Tráfico
+	- BDD
+	- UI
+- Nuestro
+	- Delivery
+		- Deploy
+	- Observability
+		- Métricos
+		- Trazas
+		- LOgs
+	- Costos, seguridad, reciliencia
+- Hellfish se llama el equipo
+- Nebulososo
+	- Tráfico
+	- Lean Fantine como manager
+- Pablo San MIguel
+	- Manejaba lo de claudia
+	- Por Nebula se va apagando, entonces su equipo vino para el equipo de nebula
+	- Responsable de bdd
+	- Todo lo que tiene que ver con persistencia es algo que no tenemos resuelto, colas o bdd. EQuipos con discos compartidos.
+- Nosotros somos
+	- Sebas GIlberto
+	- JOsé como manager
+	- NIco torrente como senior
+	- Gabriel Dyck como senior
+	- LAutaro Bazalo
+	- Adrian Vielza estaba arranca otro trabajo.
+	- TIenen una búsqueda abierta
+- Platform tiene estos 3 equipos
+- CHurru senior manager
+- Ignacio conte director
+- Pablo Abd como vp
+- Usan DIscord GOD
+	- Server de Hellfish
+	- Server compartido entre los 3 equipos
+- Hacen daily
+- NO siguen metodología agil pura
+- COmo trabajan de sus casas es para charlar a veces.
+- Tecnología
+	- GOlang
+	- Responsabilidades de desarrollo
+		- Desarrollar componentes
+		- NO suelen desarrollar algo de cero.
+		- Tratamos de dar una plataforma agnóstica del negocio.
+		- Tráfico usamos envoy para el proxy para el mesh, 
+	- REsponsabilidades de infra
+		- NO relacionadas al fierro pero a arquitectura
+		- SOmos responsables de observability
+		- NO los desarrollamos pero usamos componentes open source y los instalamos y escalamos para las necesidades del negocio
+		- NOs prometheus, vemos si se la banca, si hay que escalarlo vemos de escalarlo
+		- Incursionan al estandar de open telemetry
+- AMbiente de dev 4 clusters de KUbernetes con responsabilidades diferetnes
+	- DEntor de los clusters hay componentes y dentro de los componentes viven servicios (TOrwal, gateway )
+	- CLuster de observability
+	- Todos los servicios de usuario
+		- Apps
+		- Suben el manifiesto al subirlo a nebula
+		- TOman el manifiesto
+		- Namespace es una partición lógica de los recursos
+		- Containerd maneja a través de C groups. POr encima está el concepto de namespace que aisla dos servicios
+			- Un componente de usuario se deploya en su namespace y no ve al de al lado.
+			- Namespace de red
+			- NAmespace de red de procesos
+- Kubernetes es docker en scala
+	- Qué hago si me dicen que necesito corrern 8mil servicios y cada servicio tiene 5 o 6 réplicas y pueden escalar
+	- DOcker corre en una máquina, no escala a menso que lo hagas todo en una misma máquina
+	- Kubernetes orquestra muchas máuinas (workers, easychu?). EScala y desescala mucho
+	- LO que te da EKS, kubernetes como patrón manneja lo que sería el control plane y el data plane. EKS no toca el control plane, eso la maneja AWS. Nosotros nos preocupamos del data plane
+		- Administrar ambos es caro 
+- Componentes que corren sobre los diferentes cluesters los hacemos nosotros
+- Tenemos una aplicación de pipelines
+	- Correr steps con containers que ejecutan cosas
+	- SI un usuario hace un build deploy, termina en Nebula gateway que le pasa el pedido a Jupiter, crea el pipeline con steps, corre scaneo de vulnerabili
+
+- Usamos la SR registry de AWS, EKS. EC2. ECR.

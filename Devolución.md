@@ -1,0 +1,9 @@
+- El serializador podría haber hecho la transformación de fecha a string. 
+	- Dare time formatter.format no es thread safe parece.
+- El mapper en el controller podría estar dentro del service también. Es un gris.
+- Podés tener los errores 400 en una clase y hacer que el exception handler sólo se ecnargue de la super clase.
+- Leo way:
+	- Carpeta model no poner nada que no sea mío
+	- Controller con sub
+- Si no tengo controller tengo root
+- Repository puede variar.

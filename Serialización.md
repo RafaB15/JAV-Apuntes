@@ -1,0 +1,10 @@
+- Llevar de tu modelo a un lenguaje estándar para poder persistirlos o compartirlos.
+- Más común
+	- json
+	- xml
+	- yaml
+- Librería Jackson
+	- Serializa objetos a JSON (y más formatos)
+	- Deserializa JSON a Objetos POJO 
+		 - Objetos que no tiene lógica
+		 - Contrato en común con quien se lo quiero dar.

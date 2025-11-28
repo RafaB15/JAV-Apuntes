@@ -1,0 +1,5 @@
+- Ejercicio del semáforo
+- Si el semáforo solo le importa las infracciones cuando el semáforo está en rojo, entonces solo procesamos en esos momentos.
+- Hay que definir los enpoints
+	- Lo podemos hacer rest por familiaridad.
+	- 
